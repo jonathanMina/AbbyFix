@@ -1,0 +1,132 @@
+@use 'base/variables' as v;
+@use 'base/mixins' as m;
+/*=============== CARD ===============*/
+
+
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: v.$blanco;
+  font-size: 1.6rem ;
+  font-family: v.$fuente-principal;
+  margin-top: 5rem;
+  
+   @include m.desktop{
+
+    margin: 0 22rem;
+   }
+ 
+}
+
+.card__container {
+  padding-block: 5rem;
+}
+
+.card__content {
+  margin-inline: 1.75rem;
+  border-radius: 1.25rem;
+  overflow: hidden;
+}
+
+.card__article {
+  width: 300px; /* Remove after adding swiper js */
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background-color: #007bff46;  
+  
+}
+
+.card__image {
+ display: flex;
+ justify-content: center;
+ 
+}
+
+.card__data {
+  background-color: v.$azul-oscuro;
+  padding: 1.5rem 2rem;
+  border-radius: 1rem;
+  text-align: center;
+  position: relative;
+  z-index: 10;
+}
+
+.card__img {
+  width: 120px;
+
+  height: 100px;
+
+
+  margin: 0 auto;
+  border-top-left-radius: 20px;
+
+  border-top-right-radius: 20px;
+  
+  
+}
+
+.card__shadow {
+  width: 200px;
+  height: 200px;
+  background-color: var(--first-color-alt);
+  border-radius: 50%;
+  position: absolute;
+  top: 3.75rem;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  filter: blur(45px);
+}
+
+.card__name {
+  font-size: 1.6rem;
+  color: #007aff;
+  
+  margin-bottom: .75rem;
+}
+
+.card__description {
+  font-weight: 500;
+ 
+
+}
+
+
+
+/* Swiper class */
+.swiper-button-prev:after,
+.swiper-button-next:after {
+  content: "";
+  display: none;
+}
+
+.swiper-button-prev,
+.swiper-button-next {
+  width: initial;
+  height: initial;
+  font-size: 3rem;
+  color: v.$azul-oscuro;
+  display: none;
+}
+
+.swiper-button-prev {
+  left: 0;
+  display: none;
+}
+
+.swiper-button-next {
+  right: 0;
+  display: none;
+}
+
+.swiper-pagination-bullet {
+  background-color: hsl(212, 32%, 40%);
+  opacity: 1;
+}
+
+//.swiper-pagination-bullet-active {
+//}
+
+/*=============== BREAKPOINTS ===============*/

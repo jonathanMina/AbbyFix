@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+
+
+    <link rel="stylesheet" href="/build/css/app.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.css">
+    <link rel="stylesheet" href="swiper-bundle.min.css">
+    <title>abbyFix</title>
+</head>
+
+<body>
+    <div class="overlay-menu" id="overlay-menu">
+
+    </div>
+    <header class="header">
+        <div class="contenedor contenido-header">
+            <a href="index.html"class="logo-empresa">
+                ABBY<span>FIX.</span>
+            </a>
+
+
+            <div class="contenedor-btn-toggle">
+                <a class="btn-call-ws"
+                    href="https://wa.me/593984519759?text=Hola,%20necesito%20una%20reparación%20para%20mi%20dispositivo.%20¿Me%20puedes%20dar%20más%20información?">
+                    <img src="src/galeria/smartphone_24dp_FFFF_FILL0_wght400_GRAD0_opsz24.svg" alt="">
+                </a>
+                <button id="menu-toggle" aria-label="Abrir menú">☰</button>
+            </div>
+
+
+            <nav class="navegacion-principal" id="navegacion-principal">
+
+                <button class="btn-cerrar-menu">X</button>
+
+                <div>
+
+                    <a data-url="index.html" class="bg-activoI" href="">Inicio</a>
+                    <a data-url="servicios.html" class="bg-activoI" href="">Servicios</a>
+                    <a href="porque-elegirme.html">¿Por qué Elegirme</a>
+                    <a data-url="blog.html" class="bg-activoI" href="">Blog</a>
+                    <a data-url="contacto.html" class="bg-activoI" href="">Contacto</a>
+                    <a href="tel:+59392381836">¡Solicita tu Reparación!</a>
+
+
+                </div>
+
+
+            </nav>
+        </div>
+
+    </header>
+    <section id="contacto">
+        <div class="contenedor-form">
+            <h2 class="h2-titulo">Contacto</h2>
+            <p>¿Tienes una duda o necesitas ayuda con tu equipo? Escríbenos:</p>
+
+            <form id="formulario-contacto" method="POST">
+                <input type="text" name="nombre" placeholder="Tu nombre" required>
+                <input type="tel" name="telefono" placeholder="Tu telefono" required>
+
+                <input type="email" name="correo" placeholder="Tu correo electrónico" required>
+                <textarea name="mensaje" rows="5" placeholder="Escribe tu mensaje aquí..." required></textarea>
+                <button type="submit">Enviar mensaje</button>
+            </form>
+
+
+            <p class="mensaje-formulario" id="mensaje"></p>
+
+
+        </div>
+
+    </section>
+
+    <script>
+        document.getElementById("formulario-contacto").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const formData = new FormData(this);
+            const form = e.target;
+            fetch("contacto.php", {
+                method: "POST",
+                body: formData
+            })
+                .then(response => response.text())
+                .then(mensaje => {
+                    document.getElementById("mensaje").textContent = mensaje;
+                    form.reset();
+
+                })
+                .catch(error => {
+                    alert("Error al enviar: " + error);
+                    document.getElementById("mensaje").textContent = "Hubo un error al procesar el formulario.";
+                });
+        });
+    </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <section class="nav-inferior">
+
+        <div class="contenedor-navegacion-inferior">
+            <nav class="navegacion-inferior">
+                <a data-url="index.html" class="bg-activo">
+                    <img src="src/galeria/home_24dp_FFFF_FILL0_wght400_GRAD0_opsz24.svg" alt="">
+                </a>
+                <a data-url="servicios.html" class="bg-activo">
+                    <img src="src/galeria/home_repair_service_24dp_FFFF_FILL0_wght400_GRAD0_opsz24.svg" alt="">
+                </a>
+
+                <a data-url="blog.html" href="blog.html" class="bg-activo">
+                    <img src="src/galeria/book_24dp_FFFF_FILL0_wght400_GRAD0_opsz24.svg" alt="">
+                </a>
+                <a data-url="contacto.html" class="bg-activo">
+                    <img src="src/galeria/contacts_24dp_FFFF_FILL0_wght400_GRAD0_opsz24.svg" alt="">
+                </a>
+                <a data-url="tel:+59392381836" class="bg-activo">
+                    <img src="src/galeria/call_24dp_FFFF_FILL0_wght400_GRAD0_opsz24.svg" alt="">
+                </a>
+            </nav>
+
+        </div>
+    </section>
+
+
+    <script src="menu-amburguesa.js"></script>
+
+    <!--=============== SWIPER JS ===============-->
+
+
+    <!--=============== MAIN JS ===============-->
+
+
+
+
+</body>
+
+</html>

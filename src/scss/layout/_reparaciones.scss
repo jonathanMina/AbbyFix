@@ -1,0 +1,65 @@
+@use 'base/variables' as v;
+@use 'base/mixins' as m;
+
+.s-reparaciones {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  ;
+
+    @include m.desktop {
+        position: absolute;
+        top: 550px;
+        left: 25%;
+        width: 700px;
+      
+
+
+    }
+
+    h2 {
+        font-family: v.$fuente-principal;
+        text-transform: uppercase;
+        color: v.$azul-oscuro;
+        font-size: 1.8rem;
+        text-align: center;
+        margin-top: 3rem;
+
+        @include m.desktop {
+            font-size: 3rem;
+        }
+    }
+
+    div {
+        @include m.grid(4, 1);
+        background-color: v.$blanco;
+        box-shadow: 4px 4px 8px 4px rgba(0, 0, 0, 0.5);
+        width: 90%;
+        border-radius: 10px;
+        padding: 1rem;
+
+        @include m.desktop {
+            margin: 0;
+        }
+    }
+
+    a {
+        font-family: v.$fuente-principal;
+        font-size: 1.6rem;
+        font-weight: 600;
+        color: #007aff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        img {
+            width: 6rem;
+        }
+        &:hover {
+            transition: 0.3s;
+            scale: 1.1;
+
+        }
+    }
+
+}

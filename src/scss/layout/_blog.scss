@@ -1,0 +1,163 @@
+@use 'base/variables' as v;
+@use 'base/mixins' as m;
+
+
+.subtitulo {
+    text-align: center;
+}
+.articulos {
+    display: flex;
+    flex-direction: column;
+    align-items: center ;
+    justify-content: center;
+    @include m.desktop {
+        
+    }
+
+
+  
+}
+
+.post {
+    width:90%;
+    padding: 2rem;
+  
+    border-radius: 1rem;
+    margin: 2rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+
+    
+
+
+    .img-blog {
+        width: 10rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        margin: 1rem;
+        
+
+    }
+    .titulo-post {
+        color: v.$azul-oscuro;
+        font-size: 1.6rem;
+        text-align: start;
+    }
+    .post-texto {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      @include m.desktop {
+       justify-content: start;
+      }
+  
+  
+    }
+
+    a {
+        font-size: 1.8rem;
+        background-color: v.$azul;
+        color: v.$blanco;
+        padding: 1rem;
+        border-radius: 1rem;
+        margin-bottom: 1rem;
+        @include m.desktop {
+            
+         }
+        
+    }
+}
+.blog-1_img {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    img {
+        width: 100%;
+        height: 30rem;
+        object-fit: cover;
+        
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+       
+
+       
+
+    }
+   
+
+}
+
+
+.h2-titulo--blogs {
+    font-size: 2rem;
+    text-align: center;
+    color: v.$azul-oscuro;
+}
+
+.blog-1_texto {
+    margin: 1rem;
+    line-height: 1.5;
+    font-size: 1.6rem;
+    text-align: justify;
+
+      
+}
+.blog-1btn {
+    margin-bottom: 10rem;
+    margin-left: 1rem;
+}
+
+
+//blog 2
+
+.blog2-div {
+    background-color: v.$azul;
+    color: v.$blanco;
+    position: absolute;
+    text-align: center;
+    padding: 1rem;
+        h2 {
+            font-size: 2rem;
+        }
+        @include m.desktop {
+       width: 100%;
+     
+        }
+    
+    
+}
+
+.blog2-puntos {
+    margin-top: 20rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 1rem;
+    @include m.desktop {
+       margin-top: 30rem;
+       align-items: center;
+    }
+
+
+     .seccion {
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        border-radius: 10px;
+        padding: 1rem;
+        line-height: 1.5;
+        background-color: v.$blanco;
+        @include m.desktop {
+            width: 90%;
+         }
+        
+
+     }
+}
+.img-blog2-pc {
+   
+    width: 100%;
+    height: 10rem;
+    
+    object-fit: cover;
+    @include m.desktop {
+       height: 20rem;
+    }
+
+
+}

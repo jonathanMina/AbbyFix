@@ -1,0 +1,97 @@
+@use 'base/variables' as v;
+@use 'base/mixins' as m;
+@use "sass:color";
+
+
+.video {
+    position: relative;
+    overflow: hidden;
+    z-index: 0;
+
+
+    video {
+        max-width: 100%;
+        height: auto;
+        z-index: 1;
+
+        @include m.desktop {
+            object-fit: cover;
+            clip-path: inset(0 0 340px);
+
+        }
+
+    }
+
+    .overlay {
+        position: absolute;
+        background: linear-gradient(270deg,
+                rgba(#007aff, 60%),
+                rgba(color.scale(#007aff, $lightness: -20%), 90%));
+        inset: 0;
+        z-index: 2;
+
+        @include m.desktop {
+            clip-path: inset(0 0 340px);
+            display: flex;
+            justify-content: space-evenly;
+
+
+
+
+        }
+
+    }
+
+    .contenido-banner {
+        z-index: 3;
+
+
+
+        @include m.desktop {
+            margin: 15rem 0 0 30rem;
+
+
+        }
+
+
+
+
+
+
+       
+    }
+}
+
+.btn-ws {
+    color: v.$blanco;
+    font-family: v.$fuente-principal;
+    font-size: 1.8rem;
+    margin: 0;
+    z-index: 4;
+    font-weight: 700;
+    display: flex;
+    justify-content: center;
+    align-items: first baseline;
+    flex-direction: row-reverse;
+    background-color: v.$verde;
+    padding: 2rem;
+    margin-top: 5.5rem;
+    width: 30rem;
+    margin-left: 1rem;
+    border-radius: 10px;
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.5);
+    border: none;
+    display: none;
+  
+
+    @include m.desktop {
+        &:hover {
+            transition: background-color 0.4s ease;
+
+            background-color: #177961;
+
+        }
+
+
+    }
+}

@@ -1,0 +1,173 @@
+@use 'base/variables' as v;
+@use 'base/mixins' as m;
+
+.servicio-inicio {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: 5rem;
+
+    @include m.desktop {
+
+        flex-direction: row;
+    }
+}
+
+
+.servicio-inicio div:nth-child(1) {
+    background-color: #007bff46;
+    font-family: v.$fuente-principal;
+    font-size: 1.6rem;
+    width: 90%;
+    height: 20rem;
+    padding: 1rem;
+    line-height: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: v.$azul-oscuro;
+    border-radius: 10px;
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.5);
+    font-weight: 500;
+
+    @include m.desktop {
+        width: 400px;
+        height: 350px;
+        margin-right: 4rem;
+
+
+    }
+
+}
+
+.servicio-inicio div:nth-child(2) {
+    font-family: v.$fuente-principal;
+    background-color: v.$blanco;
+    font-size: 1.8rem;
+    margin-top: 5rem;
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.5);
+    padding: 1rem;
+    line-height: 2;
+    color: v.$azul-oscuro;
+    font-weight: 500;
+    width: 90%;
+    border-radius: 10px;
+    text-align: center;
+
+    @include m.desktop {
+        width: 400px;
+    }
+
+    span {
+        color: #007aff;
+        font-size: 1.8rem;
+        font-weight: 700;
+
+    }
+
+
+}
+
+//diagnostico-inicio
+.div-c {
+    display: flex;
+    justify-content: center;
+
+}
+.diagnostico-inicio {
+
+    display: flex;
+    box-shadow: 1px 4px 10px rgba(0, 0, 0, 0.5);
+    margin-top: 5rem;
+    margin-bottom: 5rem;
+    border-radius: 10px;
+    margin: 2rem;
+
+    @include m.desktop {
+        width: 850px;
+      
+    }
+    
+   
+}
+
+
+
+.div {
+    display: grid;
+    @include m.grid(2, 1);
+
+
+}
+
+h2 {
+    font-size: 2rem;
+}
+
+p {
+    font-size: 1.6rem;
+}
+
+
+
+
+
+.img-inicio-serv {
+    width: 20rem;
+    height: 40rem;
+    @include m.desktop {
+        margin-left: 10rem;
+    }
+}
+
+
+.diagnostico-inicio div div:nth-child(1) {
+    font-family: v.$fuente-principal;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2rem;
+    @include m.desktop {
+        margin-left: 5rem;
+
+    }
+}
+
+.btn-sms {
+    background-color: #007aff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #FFFFFF;
+    font-size: 1.6rem;
+    width: 10rem;
+    padding: 1.5rem;
+    border-radius: 10px;
+    font-weight: 700;
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.5);
+
+  
+
+}
+
+.servicio-inicio div:nth-child(1):hover {
+    @include m.desktop {
+        scale: 1.1;
+        transition: 0.3s;
+    }
+    
+
+}
+
+.servicio-inicio div:nth-child(2):hover {
+    @include m.desktop {
+        scale: 1.1;
+        transition: 0.3s;
+        box-shadow: 2px 2px 8px v.$azul;
+    
+    }
+
+
+}
